@@ -788,4 +788,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tagFirstOut => 'Primero en caer';
+
+  @override
+  String get matchLogTitle => 'Registro de la partida';
+
+  @override
+  String get matchLogEmpty => 'Todavía no hay eventos';
+
+  @override
+  String matchLogLifeGained(String name, String amount) {
+    return '$name ganó $amount de vida';
+  }
+
+  @override
+  String matchLogLifeLost(String name, String amount) {
+    return '$name perdió $amount de vida';
+  }
+
+  @override
+  String matchLogCommanderDamageTaken(
+    String name,
+    String amount,
+    String source,
+  ) {
+    return '$name recibió $amount de daño de comandante de $source';
+  }
+
+  @override
+  String matchLogCommanderDamageRemoved(
+    String name,
+    String amount,
+    String source,
+  ) {
+    return 'Se quitaron $amount de daño de comandante de $source a $name';
+  }
+
+  @override
+  String matchLogPartnerSource(String name) {
+    return 'compañero de $name';
+  }
+
+  @override
+  String matchLogEliminated(String name) {
+    return '$name quedó fuera de la partida';
+  }
+
+  @override
+  String matchLogReturned(String name) {
+    return '$name volvió a la partida';
+  }
 }

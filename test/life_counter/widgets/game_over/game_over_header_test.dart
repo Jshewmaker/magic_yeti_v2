@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:magic_yeti/game/bloc/game_bloc.dart';
 import 'package:magic_yeti/life_counter/widgets/game_over/game_over.dart';
+import 'package:magic_yeti/match_log/match_log.dart';
 import 'package:magic_yeti/timer/bloc/timer_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -65,6 +66,24 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('MATCH COMPLETE'), findsOneWidget);
     });
+
+    for (final compact in [true, false]) {
+      testWidgets('the match log button opens the log '
+          '(compact: $compact)', (tester) async {
+        await pumpHeader(
+          tester,
+          size: compact ? const Size(390, 844) : const Size(1194, 834),
+          compact: compact,
+        );
+
+        await tester.tap(
+          find.byKey(const Key('game_over_match_log_button')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MatchLogOverlay), findsOneWidget);
+      });
+    }
 
     testWidgets('compact hides the restore label but keeps the control', (
       tester,

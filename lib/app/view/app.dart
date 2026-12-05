@@ -66,9 +66,14 @@ class App extends StatelessWidget {
           ),
           BlocProvider(
             lazy: false,
+            create: (context) => TimerBloc(),
+          ),
+          BlocProvider(
+            lazy: false,
             create: (context) => GameBloc(
               playerRepository: _playerRepository,
               database: context.read<FirebaseDatabaseRepository>(),
+              gameClock: () => context.read<TimerBloc>().state.elapsedSeconds,
             ),
           ),
           BlocProvider(
@@ -92,10 +97,6 @@ class App extends StatelessWidget {
                     _signedInUserId(context.read<AppBloc>().state),
                   ),
                 ),
-          ),
-          BlocProvider(
-            lazy: false,
-            create: (context) => TimerBloc(),
           ),
         ],
         child: const AppView(),

@@ -781,4 +781,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tagFirstOut => 'First out';
+
+  @override
+  String get matchLogTitle => 'Match log';
+
+  @override
+  String get matchLogEmpty => 'No events yet';
+
+  @override
+  String matchLogLifeGained(String name, String amount) {
+    return '$name gained $amount life';
+  }
+
+  @override
+  String matchLogLifeLost(String name, String amount) {
+    return '$name lost $amount life';
+  }
+
+  @override
+  String matchLogCommanderDamageTaken(
+    String name,
+    String amount,
+    String source,
+  ) {
+    return '$name took $amount commander damage from $source';
+  }
+
+  @override
+  String matchLogCommanderDamageRemoved(
+    String name,
+    String amount,
+    String source,
+  ) {
+    return '$name had $amount commander damage from $source removed';
+  }
+
+  @override
+  String matchLogPartnerSource(String name) {
+    return '$name\'s partner';
+  }
+
+  @override
+  String matchLogEliminated(String name) {
+    return '$name was eliminated';
+  }
+
+  @override
+  String matchLogReturned(String name) {
+    return '$name is back in the game';
+  }
 }
