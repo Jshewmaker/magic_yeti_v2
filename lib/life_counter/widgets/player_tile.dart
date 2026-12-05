@@ -128,9 +128,13 @@ class _TrackerOverlayState extends State<_TrackerOverlay>
       unawaited(_controller.forward());
       _resetAutoHide();
     } else {
-      unawaited(_controller.reverse());
-      _autoHideTimer?.cancel();
+      _close();
     }
+  }
+
+  void _close() {
+    unawaited(_controller.reverse());
+    _autoHideTimer?.cancel();
   }
 
   void _resetAutoHide() {
@@ -194,12 +198,30 @@ class _TrackerOverlayState extends State<_TrackerOverlay>
       child: trackerContent,
     );
 
-    return Align(
-      alignment: isTopEdge ? Alignment.topCenter : Alignment.bottomCenter,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: isTopEdge ? [panel, handle] : [handle, panel],
-      ),
+    return Stack(
+      children: [
+        // Players often tap the life total to close the drawer. While the
+        // drawer is open, that tap only closes it and does not change life.
+        Positioned.fill(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              if (_controller.isDismissed) return const SizedBox.shrink();
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _close,
+              );
+            },
+          ),
+        ),
+        Align(
+          alignment: isTopEdge ? Alignment.topCenter : Alignment.bottomCenter,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: isTopEdge ? [panel, handle] : [handle, panel],
+          ),
+        ),
+      ],
     );
   }
 }
