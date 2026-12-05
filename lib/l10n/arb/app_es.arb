@@ -140,5 +140,14 @@
   "tagCommanderTax6": "Impuesto de comandante 6+",
   "tagKoCommanderDamage": "KO por comandante",
   "tagCommanderKill": "Eliminó con comandante",
-  "tagFirstOut": "Primero en caer"
+  "tagFirstOut": "Primero en caer",
+  "matchLogTitle": "Registro de la partida",
+  "matchLogEmpty": "Todavía no hay eventos",
+  "matchLogLifeGained": "{name} ganó {amount} de vida",
+  "matchLogLifeLost": "{name} perdió {amount} de vida",
+  "matchLogCommanderDamageTaken": "{name} recibió {amount} de daño de comandante de {source}",
+  "matchLogCommanderDamageRemoved": "Se quitaron {amount} de daño de comandante de {source} a {name}",
+  "matchLogPartnerSource": "compañero de {name}",
+  "matchLogEliminated": "{name} quedó fuera de la partida",
+  "matchLogReturned": "{name} volvió a la partida"
 }

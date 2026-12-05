@@ -5,6 +5,7 @@ import 'package:magic_yeti/game/bloc/game_bloc.dart';
 import 'package:magic_yeti/l10n/l10n.dart';
 import 'package:magic_yeti/life_counter/view/game_page.dart';
 import 'package:magic_yeti/life_counter/widgets/game_over/game_over_tokens.dart';
+import 'package:magic_yeti/match_log/match_log.dart';
 import 'package:magic_yeti/timer/bloc/timer_bloc.dart';
 
 class GameOverHeader extends StatelessWidget {
@@ -66,6 +67,10 @@ class GameOverHeader extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: RestoreGameButton(compact: compact),
               ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: MatchLogReviewButton(compact: compact),
+            ),
           ],
         ),
       ),
@@ -116,6 +121,47 @@ class RestoreGameButton extends StatelessWidget {
         ),
       ),
       onPressed: () => _restore(context),
+    );
+  }
+}
+
+/// Opens the match log, so the players can review the match before they
+/// save it.
+class MatchLogReviewButton extends StatelessWidget {
+  const MatchLogReviewButton({this.compact = false, super.key});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.l10n.matchLogTitle;
+
+    if (compact) {
+      return IconButton(
+        key: const Key('game_over_match_log_button'),
+        onPressed: () => showMatchLog(context),
+        color: GameOverTokens.textSecondary,
+        tooltip: label,
+        icon: const Icon(Icons.receipt_long, size: 18),
+      );
+    }
+
+    return TextButton.icon(
+      key: const Key('game_over_match_log_button'),
+      style: TextButton.styleFrom(
+        foregroundColor: GameOverTokens.textSecondary,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      ),
+      icon: const Icon(Icons.receipt_long, size: 14),
+      label: Text(
+        label.toUpperCase(),
+        style: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.5,
+        ),
+      ),
+      onPressed: () => showMatchLog(context),
     );
   }
 }

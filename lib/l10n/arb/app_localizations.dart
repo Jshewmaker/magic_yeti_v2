@@ -1519,6 +1519,68 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First out'**
   String get tagFirstOut;
+
+  /// Title of the overlay that lists the events of the match in progress
+  ///
+  /// In en, this message translates to:
+  /// **'Match log'**
+  String get matchLogTitle;
+
+  /// Shown in the match log before anything has happened
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get matchLogEmpty;
+
+  /// Match log: a player gained life
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gained {amount} life'**
+  String matchLogLifeGained(String name, String amount);
+
+  /// Match log: a player lost life
+  ///
+  /// In en, this message translates to:
+  /// **'{name} lost {amount} life'**
+  String matchLogLifeLost(String name, String amount);
+
+  /// Match log: a player took commander damage. source is the opponent, or matchLogPartnerSource
+  ///
+  /// In en, this message translates to:
+  /// **'{name} took {amount} commander damage from {source}'**
+  String matchLogCommanderDamageTaken(
+    String name,
+    String amount,
+    String source,
+  );
+
+  /// Match log: commander damage was taken off a player
+  ///
+  /// In en, this message translates to:
+  /// **'{name} had {amount} commander damage from {source} removed'**
+  String matchLogCommanderDamageRemoved(
+    String name,
+    String amount,
+    String source,
+  );
+
+  /// Match log: the partner commander of a player, used as the source of commander damage
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s partner'**
+  String matchLogPartnerSource(String name);
+
+  /// Match log: a player was eliminated
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was eliminated'**
+  String matchLogEliminated(String name);
+
+  /// Match log: an eliminated player came back into the game
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is back in the game'**
+  String matchLogReturned(String name);
 }
 
 class _AppLocalizationsDelegate

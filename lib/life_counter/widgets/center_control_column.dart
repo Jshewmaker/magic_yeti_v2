@@ -8,10 +8,11 @@ import 'package:magic_yeti/home/home.dart';
 import 'package:magic_yeti/l10n/arb/app_localizations.dart';
 import 'package:magic_yeti/l10n/l10n.dart';
 import 'package:magic_yeti/life_counter/widgets/widgets.dart';
+import 'package:magic_yeti/match_log/match_log.dart';
 import 'package:magic_yeti/timer/bloc/timer_bloc.dart';
 
 /// Central control column containing game controls and utilities.
-/// Displays reset button, timer widget, and dice icon.
+/// Displays reset button, timer widget, match log button, and dice icon.
 /// Positioned between the two player columns for easy access.
 ///
 /// Set [direction] to [Axis.horizontal] to lay the controls out as a bar,
@@ -49,6 +50,7 @@ class CenterControlColumn extends StatelessWidget {
               child: TimerWidget(quarterTurns: 0),
             ),
           ),
+        const _MatchLogButton(),
         if (onPressed != null) _DiceIcon(onPressed: onPressed),
         _HomeButton(textStyle: textStyle, l10n: l10n),
       ],
@@ -143,6 +145,24 @@ class _PauseResumeButton extends StatelessWidget {
         timerBloc.state.status == TimerStatus.paused
             ? Icons.play_circle_outline_outlined
             : Icons.pause_circle_outline_rounded,
+        size: 35,
+        color: AppColors.neutral60,
+      ),
+    );
+  }
+}
+
+class _MatchLogButton extends StatelessWidget {
+  const _MatchLogButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      key: const Key('match_log_button'),
+      tooltip: context.l10n.matchLogTitle,
+      onPressed: () => showMatchLog(context),
+      icon: const Icon(
+        Icons.receipt_long,
         size: 35,
         color: AppColors.neutral60,
       ),

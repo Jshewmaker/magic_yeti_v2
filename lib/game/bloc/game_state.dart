@@ -12,6 +12,7 @@ class GameState extends Equatable {
     this.firstPlayerId,
     this.gameModel,
     this.error,
+    this.matchLog = const [],
   });
 
   final GameStatus status;
@@ -22,6 +23,10 @@ class GameState extends Equatable {
   final DateTime? startTime;
   final String? firstPlayerId;
   final String? error;
+
+  /// The events of the match in progress, oldest first. Lives in memory
+  /// only; it is not part of [gameModel].
+  final List<MatchLogEntry> matchLog;
 
   /// Whether this is a Commander game. Two-player games are for 1v1 formats
   /// (Standard, Modern, and so on), which have no commander damage.
@@ -38,6 +43,7 @@ class GameState extends Equatable {
     String? hostId,
     String? firstPlayerId,
     GameModel? gameModel,
+    List<MatchLogEntry>? matchLog,
   }) {
     return GameState(
       status: status ?? this.status,
@@ -48,6 +54,7 @@ class GameState extends Equatable {
       error: error ?? this.error,
       firstPlayerId: firstPlayerId ?? this.firstPlayerId,
       gameModel: gameModel ?? this.gameModel,
+      matchLog: matchLog ?? this.matchLog,
     );
   }
 
@@ -61,5 +68,6 @@ class GameState extends Equatable {
     firstPlayerId,
     error,
     gameModel,
+    matchLog,
   ];
 }

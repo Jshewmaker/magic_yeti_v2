@@ -4,7 +4,8 @@ import 'dart:math';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_database_repository/firebase_database_repository.dart';
-
+import 'package:magic_yeti/match_log/match_log_recorder.dart';
+import 'package:magic_yeti/match_log/models/match_log_entry.dart';
 import 'package:player_repository/player_repository.dart';
 import 'package:uuid/uuid.dart';
 
@@ -16,8 +17,12 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   GameBloc({
     required PlayerRepository playerRepository,
     required FirebaseDatabaseRepository database,
+    required int Function() gameClock,
+    DateTime Function()? now,
   }) : _playerRepository = playerRepository,
        _database = database,
+       _gameClock = gameClock,
+       _now = now ?? DateTime.now,
        super(const GameState()) {
     on<CreateGameEvent>(_onCreateGame);
     on<GameStartEvent>(_onGameStart);
@@ -37,6 +42,11 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
   final PlayerRepository _playerRepository;
   final FirebaseDatabaseRepository _database;
+
+  /// Reads the game timer, in seconds, to stamp match log entries.
+  final int Function() _gameClock;
+  final DateTime Function() _now;
+  final MatchLogRecorder _matchLog = MatchLogRecorder();
   late final StreamSubscription<List<Player>> _playersSubscription;
   Timer? _gameTimer;
 
@@ -103,6 +113,8 @@ class GameBloc extends Bloc<GameEvent, GameState> {
         );
         _playerRepository.createPlayer(player);
       }
+      _matchLog.start(_players);
+      emit(state.copyWith(matchLog: _matchLog.entries));
       add(const GameStartEvent());
     } catch (e) {
       emit(
@@ -177,6 +189,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
         );
         _playerRepository.updatePlayer(resetPlayer);
       }
+      // A reset starts a new match, so the reset itself is not logged.
+      _matchLog.start(_players);
+      emit(state.copyWith(matchLog: _matchLog.entries));
 
       // Give time for the repository to update
       await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -205,6 +220,9 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   ) async {
     final restored = _playerRepository.restorePreviousGameState();
     if (restored) {
+      // The undo is not play, so it is not logged. The log keeps the
+      // events from before the undo.
+      _matchLog.sync(_playerRepository.getPlayers());
       // Emit restored state as running, clear winner/error
       emit(
         state.copyWith(
@@ -245,7 +263,16 @@ class GameBloc extends Bloc<GameEvent, GameState> {
     Emitter<GameState> emit,
   ) async {
     // First emit the player update to ensure UI is always up to date
-    emit(state.copyWith(playerList: event.players));
+    emit(
+      state.copyWith(
+        playerList: event.players,
+        matchLog: _matchLog.record(
+          event.players,
+          elapsedSeconds: _gameClock(),
+          now: _now(),
+        ),
+      ),
+    );
 
     // Then check for game-ending condition
     final alivePlayers = event.players
