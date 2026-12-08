@@ -1218,5 +1218,107 @@
   "tagFirstOut": "First out",
   "@tagFirstOut": {
     "description": "Tag: the player was eliminated first"
+  },
+  "matchLogTitle": "Match log",
+  "@matchLogTitle": {
+    "description": "Title of the overlay that lists the events of the match in progress"
+  },
+  "matchLogEmpty": "No events yet",
+  "@matchLogEmpty": {
+    "description": "Shown in the match log before anything has happened"
+  },
+  "matchLogLifeGained": "{name} gained {amount} life",
+  "@matchLogLifeGained": {
+    "description": "Match log: a player gained life",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      },
+      "amount": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "matchLogLifeLost": "{name} lost {amount} life",
+  "@matchLogLifeLost": {
+    "description": "Match log: a player lost life",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      },
+      "amount": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "matchLogCommanderDamageTaken": "{name} took {amount} commander damage from {source}",
+  "@matchLogCommanderDamageTaken": {
+    "description": "Match log: a player took commander damage. source is the opponent, or matchLogPartnerSource",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      },
+      "amount": {
+        "type": "String",
+        "example": "10"
+      },
+      "source": {
+        "type": "String",
+        "example": "Nick"
+      }
+    }
+  },
+  "matchLogCommanderDamageRemoved": "{name} had {amount} commander damage from {source} removed",
+  "@matchLogCommanderDamageRemoved": {
+    "description": "Match log: commander damage was taken off a player",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      },
+      "amount": {
+        "type": "String",
+        "example": "10"
+      },
+      "source": {
+        "type": "String",
+        "example": "Nick"
+      }
+    }
+  },
+  "matchLogPartnerSource": "{name}'s partner",
+  "@matchLogPartnerSource": {
+    "description": "Match log: the partner commander of a player, used as the source of commander damage",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      }
+    }
+  },
+  "matchLogEliminated": "{name} was eliminated",
+  "@matchLogEliminated": {
+    "description": "Match log: a player was eliminated",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      }
+    }
+  },
+  "matchLogReturned": "{name} is back in the game",
+  "@matchLogReturned": {
+    "description": "Match log: an eliminated player came back into the game",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Joshua"
+      }
+    }
   }
 }
