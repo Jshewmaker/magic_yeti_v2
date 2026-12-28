@@ -60,13 +60,11 @@ class PlayerTile extends StatelessWidget {
                 ),
               ),
               Positioned.fill(
-                child: Padding(
-                  padding: trackerPadding,
-                  child: _TrackerOverlay(
-                    rotate: rotate,
-                    playerId: playerId,
-                    leftSideTracker: leftSideTracker,
-                  ),
+                child: _TrackerOverlay(
+                  rotate: rotate,
+                  playerId: playerId,
+                  leftSideTracker: leftSideTracker,
+                  trackerPadding: trackerPadding,
                 ),
               ),
             ],
@@ -82,11 +80,13 @@ class _TrackerOverlay extends StatefulWidget {
     required this.rotate,
     required this.playerId,
     required this.leftSideTracker,
+    required this.trackerPadding,
   });
 
   final bool rotate;
   final String playerId;
   final bool leftSideTracker;
+  final EdgeInsets trackerPadding;
 
   @override
   State<_TrackerOverlay> createState() => _TrackerOverlayState();
@@ -128,9 +128,13 @@ class _TrackerOverlayState extends State<_TrackerOverlay>
       unawaited(_controller.forward());
       _resetAutoHide();
     } else {
-      unawaited(_controller.reverse());
-      _autoHideTimer?.cancel();
+      _close();
     }
+  }
+
+  void _close() {
+    unawaited(_controller.reverse());
+    _autoHideTimer?.cancel();
   }
 
   void _resetAutoHide() {
@@ -194,12 +198,33 @@ class _TrackerOverlayState extends State<_TrackerOverlay>
       child: trackerContent,
     );
 
-    return Align(
-      alignment: isTopEdge ? Alignment.topCenter : Alignment.bottomCenter,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: isTopEdge ? [panel, handle] : [handle, panel],
-      ),
+    return Stack(
+      children: [
+        // Players often tap the life total to close the drawer. While the
+        // drawer is open, that tap only closes it and does not change life.
+        Positioned.fill(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              if (_controller.isDismissed) return const SizedBox.shrink();
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _close,
+              );
+            },
+          ),
+        ),
+        Padding(
+          padding: widget.trackerPadding,
+          child: Align(
+            alignment: isTopEdge ? Alignment.topCenter : Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: isTopEdge ? [panel, handle] : [handle, panel],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
