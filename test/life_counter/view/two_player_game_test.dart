@@ -146,5 +146,54 @@ void main() {
       expect(find.byType(TrackerWidgets), findsNWidgets(2));
       expect(find.byType(CommanderDamageTracker), findsNothing);
     });
+
+    testWidgets(
+      'a tap on the life total while the tracker drawer is open closes the '
+      'drawer and does not change life',
+      (tester) async {
+        await pumpGame(tester, const Size(375, 667));
+
+        await tester.tap(find.byIcon(Icons.keyboard_arrow_up).last);
+        await tester.pumpAndSettle();
+        // Each handle draws its arrow twice (shadow and fill), and the top
+        // player's closed handle also points down.
+        expect(find.byIcon(Icons.keyboard_arrow_down), findsNWidgets(4));
+
+        await tester.tap(
+          find.byKey(const ValueKey('life_counter_widget_increment')).last,
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        expect(playerRepository.getPlayerById('a').lifePoints, 20);
+        expect(find.byIcon(Icons.keyboard_arrow_down), findsNWidgets(2));
+
+        await tester.tap(
+          find.byKey(const ValueKey('life_counter_widget_increment')).last,
+        );
+        await tester.pumpAndSettle();
+
+        expect(playerRepository.getPlayerById('a').lifePoints, 21);
+      },
+    );
+
+    testWidgets(
+      'a tap beside the home indicator while the tracker drawer is open closes '
+      'the drawer and does not change life',
+      (tester) async {
+        tester.view.padding = const FakeViewPadding(top: 59, bottom: 34);
+        await pumpGame(tester, const Size(390, 844));
+
+        await tester.tap(find.byIcon(Icons.keyboard_arrow_up).last);
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.keyboard_arrow_down), findsNWidgets(4));
+
+        await tester.tapAt(const Offset(300, 834));
+        await tester.pumpAndSettle();
+
+        expect(playerRepository.getPlayerById('a').lifePoints, 20);
+        expect(find.byIcon(Icons.keyboard_arrow_down), findsNWidgets(2));
+      },
+    );
   });
 }
